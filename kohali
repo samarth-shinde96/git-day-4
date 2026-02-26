@@ -1,1 +1,30 @@
 hi everyone how are you i am fine then what about you what is going on now
+import os
+import shutil
+
+# Change this to your folder path
+source_folder = r"C:\Users\YourName\Downloads"
+
+# File type categories
+file_types = {
+    "Images": [".jpg", ".jpeg", ".png", ".gif"],
+    "Documents": [".pdf", ".docx", ".txt", ".xlsx"],
+    "Videos": [".mp4", ".mkv", ".mov"],
+    "Music": [".mp3", ".wav"],
+    "Archives": [".zip", ".rar"]
+}
+
+for filename in os.listdir(source_folder):
+    file_path = os.path.join(source_folder, filename)
+
+    if os.path.isfile(file_path):
+        for folder, extensions in file_types.items():
+            if any(filename.lower().endswith(ext) for ext in extensions):
+                folder_path = os.path.join(source_folder, folder)
+
+                if not os.path.exists(folder_path):
+                    os.makedirs(folder_path)
+
+                shutil.move(file_path, os.path.join(folder_path, filename))
+                print(f"Moved: {filename} → {folder}")
+                break
